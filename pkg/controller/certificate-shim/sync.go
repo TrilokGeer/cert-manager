@@ -879,12 +879,14 @@ func issuerForIngressLike(defaults controller.IngressShimOptions, ingLike metav1
 	if issuerNameOK {
 		name = issuerName
 		kind = cmapi.IssuerKind
+		group = "" // Clear group for built-in issuer
 	}
 
 	clusterIssuerName, clusterIssuerNameOK := annotations[cmapi.IngressClusterIssuerNameAnnotationKey]
 	if clusterIssuerNameOK {
 		name = clusterIssuerName
 		kind = cmapi.ClusterIssuerKind
+		group = "" // Clear group for built-in cluster issuer
 	}
 
 	kindName, kindNameOK := annotations[cmapi.IssuerKindAnnotationKey]
